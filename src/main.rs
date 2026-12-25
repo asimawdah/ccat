@@ -28,7 +28,11 @@ fn read_input(name:&str)->io::Result<String>{
     else { fs::read_to_string(name) }
 }
 fn render(name:&str, text:&str, args:&Args, ss:&SyntaxSet, themes:&ThemeSet)->Result<(),String>{
-    if args.raw || args.no_color {
+    if args.raw {
+        print!("{text}");
+        return Ok(());
+    }
+    if args.no_color {
         for (i,line) in text.lines().enumerate() {
             if args.line_numbers { println!("{:>4} │ {}",i+1,line); } else { println!("{line}"); }
         }
